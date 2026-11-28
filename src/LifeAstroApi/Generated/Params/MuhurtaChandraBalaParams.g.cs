@@ -28,7 +28,7 @@ namespace LifeAstroApi.Params
         /// <param name="lat">Latitude in decimal degrees.</param>
         /// <param name="lon">Longitude in decimal degrees.</param>
         /// <param name="date">Date (YYYY-MM-DD).</param>
-        /// <param name="time">Local time, 24-hour <c>HH:mm</c>.</param>
+        /// <param name="time">Local time (HH:MM or HH:MM:SS). Defaults to 12:00.</param>
         /// <param name="tz">Timezone: IANA name (Asia/Kolkata) or UTC offset (+05:30).</param>
         /// <param name="birthMoonSign">
         /// Natal Moon sign index (0=Aries, 11=Pisces) Wire name <c>birth_moon_sign</c>.
@@ -71,7 +71,7 @@ namespace LifeAstroApi.Params
         /// <summary>Date (YYYY-MM-DD).</summary>
         public LifeAstroDate Date { get; }
 
-        /// <summary>Local time, 24-hour <c>HH:mm</c>.</summary>
+        /// <summary>Local time (HH:MM or HH:MM:SS). Defaults to 12:00.</summary>
         public LifeAstroTime Time { get; }
 
         /// <summary>Timezone: IANA name (Asia/Kolkata) or UTC offset (+05:30).</summary>

@@ -73,11 +73,11 @@
   "lat": "Birth place latitude in decimal degrees.",
   "lon": "Birth place longitude in decimal degrees.",
   "time": "Birth time (HH:MM, 24-hour, local). Defaults to 12:00.",
-  "house": "Return only this house (1 to 12 from the lagna). Leave out for all twelve houses.",
-  "include_eighth": "Also return the 8th-place secondary argala, obstructed from the 6th. Defaults to false.",
-  "node_reversal": "When the places are counted in reverse: ketu (default, a house that holds Ketu), rahu_ketu (a house that holds Rahu or Ketu) or none.",
-  "vipareeta_min_malefics": "Natural malefics needed in the 3rd place for vipareeta argala. Defaults to 3.",
   "ayanamsa": "Ayanamsa (sidereal offset) to use. Defaults to lahiri.",
+  "house": "Return only this house (1 to 12 from the lagna). Leave out for all twelve houses.",
+  "include_eighth": "Also return the 8th-place secondary argala, obstructed from the 6th. Default false: most classical sources do not list it.",
+  "node_reversal": "When the places are counted in reverse. `ketu` (default): for a house that holds Ketu (Jaimini Sutras 1.1.10). `rahu_ketu`: for a house that holds Rahu or Ketu (BPHS ch. 31). `none`: never.",
+  "vipareeta_min_malefics": "Number of natural malefics in the 3rd place needed for vipareeta argala. Default 3 (BPHS: three or more).",
   "lang": "Language of names, labels and readings in the response: `en` (default), `hi`, `mr`, `gu`, `bn`, `te`, `ta`, `kn`, `ml`, `pa`. `locale` is accepted as an alias."
  },
  "/v1/chart/arudha-padas": {
@@ -86,10 +86,10 @@
   "lat": "Birth place latitude in decimal degrees.",
   "lon": "Birth place longitude in decimal degrees.",
   "time": "Birth time (HH:MM, 24-hour, local). Defaults to 12:00.",
-  "exception": "When the pada falls in the bhava or the 7th from it: parashari (default, take the 10th from it) or none.",
-  "scorpio_lord": "Lord taken for Scorpio: mars (default) or ketu.",
-  "aquarius_lord": "Lord taken for Aquarius: saturn (default) or rahu.",
   "ayanamsa": "Ayanamsa (sidereal offset) to use. Defaults to lahiri.",
+  "exception": "What happens when the counted pada falls in the bhava itself or in the 7th from it. `parashari` (default): the 10th from the counted sign is taken (BPHS ch. 29 v. 4-5). `none`: the counted sign always stands (Jaimini Sutras 1.1.29-31 as translated by B. Suryanarain Rao).",
+  "scorpio_lord": "Lord taken for Scorpio: `mars` (default) or `ketu`.",
+  "aquarius_lord": "Lord taken for Aquarius: `saturn` (default) or `rahu`.",
   "lang": "Language of names, labels and readings in the response: `en` (default), `hi`, `mr`, `gu`, `bn`, `te`, `ta`, `kn`, `ml`, `pa`. `locale` is accepted as an alias."
  },
  "/v1/chart/ascendant": {
@@ -316,10 +316,10 @@
   "lat": "Birth place latitude in decimal degrees.",
   "lon": "Birth place longitude in decimal degrees.",
   "time": "Birth time (HH:MM, 24-hour, local). Defaults to 12:00.",
-  "exception": "When the pada falls in the bhava or the 7th from it: parashari (default, take the 10th from it) or none.",
-  "scorpio_lord": "Lord taken for Scorpio: mars (default) or ketu.",
-  "aquarius_lord": "Lord taken for Aquarius: saturn (default) or rahu.",
   "ayanamsa": "Ayanamsa (sidereal offset) to use. Defaults to lahiri.",
+  "exception": "What happens when the counted pada falls in the bhava itself or in the 7th from it. `parashari` (default): the 10th from the counted sign is taken (BPHS ch. 29 v. 4-5). `none`: the counted sign always stands (Jaimini Sutras 1.1.29-31 as translated by B. Suryanarain Rao).",
+  "scorpio_lord": "Lord taken for Scorpio: `mars` (default) or `ketu`.",
+  "aquarius_lord": "Lord taken for Aquarius: `saturn` (default) or `rahu`.",
   "lang": "Language of names, labels and readings in the response: `en` (default), `hi`, `mr`, `gu`, `bn`, `te`, `ta`, `kn`, `ml`, `pa`. `locale` is accepted as an alias."
  },
  "/v1/chart/yogas": {
@@ -338,10 +338,10 @@
   "lat": "Birth place latitude in decimal degrees.",
   "lon": "Birth place longitude in decimal degrees.",
   "time": "Birth time (HH:MM, 24-hour, local). Defaults to 12:00.",
-  "depth": "Levels to return: 1 = mahadashas (default), 2 = with antardashas, 3 = with pratyantardashas.",
-  "scheme": "How Saturn's nakshatras are counted: 28 (default, with Abhijit) or 27.",
-  "antar_start": "Lord of the first sub-period: maha_lord (default) or next_lord.",
   "ayanamsa": "Ayanamsa (sidereal offset) to use. Defaults to lahiri.",
+  "depth": "Levels to return: 1 = mahadashas (default), 2 = with antardashas, 3 = with pratyantardashas.",
+  "scheme": "How the nakshatras of Saturn's group are counted. `28` (default): the Brihat Parashara Hora Shastra count with Abhijit, where Saturn owns four nakshatras of 2.5 years each. `27`: 27 nakshatras, Saturn owns Purva Ashadha, Uttara Ashadha and Shravana and its balance is linear over the 40° arc. The two give the same result unless the birth Moon is between 253°20' and 293°20' sidereal.",
+  "antar_start": "Lord of the first sub-period. `maha_lord` (default): the sub-periods start with the lord of the parent period (BPHS ch. 51 v. 2). `next_lord`: they start with the lord after it and end with the parent lord.",
   "lang": "Language of names, labels and readings in the response: `en` (default), `hi`, `mr`, `gu`, `bn`, `te`, `ta`, `kn`, `ml`, `pa`. `locale` is accepted as an alias."
  },
  "/v1/dasha/ashtottari/current": {
@@ -350,10 +350,10 @@
   "lat": "Birth place latitude in decimal degrees.",
   "lon": "Birth place longitude in decimal degrees.",
   "time": "Birth time (HH:MM, 24-hour, local). Defaults to 12:00.",
-  "at": "UTC moment to find the running dasha for (RFC3339 like 2027-01-15T00:00:00Z, or YYYY-MM-DD). Defaults to now.",
-  "scheme": "How Saturn's nakshatras are counted: 28 (default, with Abhijit) or 27.",
-  "antar_start": "Lord of the first sub-period: maha_lord (default) or next_lord.",
   "ayanamsa": "Ayanamsa (sidereal offset) to use. Defaults to lahiri.",
+  "at": "UTC moment to find the running dasha for (RFC3339 like 2027-01-15T00:00:00Z, or YYYY-MM-DD). Defaults to now.",
+  "scheme": "How the nakshatras of Saturn's group are counted. `28` (default): the Brihat Parashara Hora Shastra count with Abhijit, where Saturn owns four nakshatras of 2.5 years each. `27`: 27 nakshatras, Saturn owns Purva Ashadha, Uttara Ashadha and Shravana and its balance is linear over the 40° arc. The two give the same result unless the birth Moon is between 253°20' and 293°20' sidereal.",
+  "antar_start": "Lord of the first sub-period. `maha_lord` (default): the sub-periods start with the lord of the parent period (BPHS ch. 51 v. 2). `next_lord`: they start with the lord after it and end with the parent lord.",
   "lang": "Language of names, labels and readings in the response: `en` (default), `hi`, `mr`, `gu`, `bn`, `te`, `ta`, `kn`, `ml`, `pa`. `locale` is accepted as an alias."
  },
  "/v1/dasha/char": {
@@ -762,7 +762,7 @@
   "lon": "Longitude in decimal degrees.",
   "time": "Local time (HH:MM, 24-hour). Defaults to 12:00.",
   "birth_date": "Child's birth date (YYYY-MM-DD). Optional; with sex it adds the age note. It never changes the score.",
-  "sex": "Child's sex for the age note: male or female. Optional.",
+  "sex": "Child's sex, for the age note. Optional.",
   "ayanamsa": "Ayanamsa (sidereal offset) to use. Defaults to lahiri.",
   "lang": "Language of names, labels and readings in the response: `en` (default), `hi`, `mr`, `gu`, `bn`, `te`, `ta`, `kn`, `ml`, `pa`. `locale` is accepted as an alias."
  },
@@ -772,11 +772,10 @@
   "tz": "Timezone: IANA name (Asia/Kolkata) or UTC offset (+05:30).",
   "lat": "Latitude in decimal degrees.",
   "lon": "Longitude in decimal degrees.",
-  "purpose": "Event the windows are scored for: general (default), vivah, graha_pravesh, naamkaran, vyapar, yatra, vahan or bhoomi_pujan.",
-  "top_n": "How many windows come back (1-20). Defaults to 5.",
-  "birth_date": "Optional birth date for Chandra Bala and Tara Bala scoring.",
+  "purpose": "Event the windows are scored for: vivah, graha_pravesh, naamkaran, vyapar, yatra, vahan, bhoomi_pujan or general (the default). Each purpose uses the scorer of its own /v1/muhurta validator; general uses a general auspiciousness scorer.",
+  "direction": "Direction of travel, used only with purpose=yatra (Disha Shool). Optional; full names such as north or south-east are also accepted.",
+  "birth_date": "Optional birth date (YYYY-MM-DD), used only with purpose=naamkaran for the day counted from birth.",
   "ayanamsa": "Ayanamsa (sidereal offset) to use. Defaults to lahiri.",
-  "direction": "Direction of travel (N, NE, E, SE, S, SW, W, NW), used only with purpose yatra. Optional.",
   "lang": "Language of names, labels and readings in the response: `en` (default), `hi`, `mr`, `gu`, `bn`, `te`, `ta`, `kn`, `ml`, `pa`. `locale` is accepted as an alias."
  },
  "/v1/muhurta/bhoomi-pujan": {
@@ -790,6 +789,7 @@
  },
  "/v1/muhurta/chandra-bala": {
   "date": "Date (YYYY-MM-DD).",
+  "time": "Local time (HH:MM or HH:MM:SS). Defaults to 12:00.",
   "tz": "Timezone: IANA name (Asia/Kolkata) or UTC offset (+05:30).",
   "lat": "Latitude in decimal degrees.",
   "lon": "Longitude in decimal degrees.",
@@ -909,7 +909,7 @@
   "lat": "Latitude in decimal degrees.",
   "lon": "Longitude in decimal degrees.",
   "time": "Local time (HH:MM, 24-hour). Defaults to 12:00.",
-  "direction": "Direction of travel: N, NE, E, SE, S, SW, W or NW (full names such as north or south-east are also accepted). Optional; without it there is no direction check.",
+  "direction": "Direction of travel (compass point; full names such as north or south-east are also accepted). Optional: when it is sent, the weekday's Disha Shool is checked and a DishaShool factor is added; without it there is no direction check.",
   "ayanamsa": "Ayanamsa (sidereal offset) to use. Defaults to lahiri.",
   "lang": "Language of names, labels and readings in the response: `en` (default), `hi`, `mr`, `gu`, `bn`, `te`, `ta`, `kn`, `ml`, `pa`. `locale` is accepted as an alias."
  },

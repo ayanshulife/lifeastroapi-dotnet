@@ -77,7 +77,7 @@ namespace LifeAstroApi.Params
         /// </summary>
         public LifeAstroDate? BirthDate { get; set; }
 
-        /// <summary>Child's sex for the age note: male or female. Optional.</summary>
+        /// <summary>Child's sex, for the age note. Optional.</summary>
         public string? Sex { get; set; }
 
         /// <summary>Response language. Sent as <c>lang</c> and <c>locale</c>.</summary>

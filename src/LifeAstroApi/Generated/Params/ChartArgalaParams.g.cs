@@ -86,20 +86,21 @@ namespace LifeAstroApi.Params
         public int? House { get; set; }
 
         /// <summary>
-        /// Also return the 8th-place secondary argala, obstructed from the 6th. Defaults to false. Wire name
-        /// <c>include_eighth</c>.
+        /// Also return the 8th-place secondary argala, obstructed from the 6th. Default false: most classical sources
+        /// do not list it. Wire name <c>include_eighth</c>.
         /// </summary>
         public bool? IncludeEighth { get; set; }
 
         /// <summary>
-        /// When the places are counted in reverse: ketu (default, a house that holds Ketu), rahu_ketu (a house that
-        /// holds Rahu or Ketu) or none. Wire name <c>node_reversal</c>.
+        /// When the places are counted in reverse. <c>ketu</c> (default): for a house that holds Ketu (Jaimini Sutras
+        /// 1.1.10). <c>rahu_ketu</c>: for a house that holds Rahu or Ketu (BPHS ch. 31). <c>none</c>: never. Wire name
+        /// <c>node_reversal</c>.
         /// </summary>
         public string? NodeReversal { get; set; }
 
         /// <summary>
-        /// Natural malefics needed in the 3rd place for vipareeta argala. Defaults to 3. Wire name
-        /// <c>vipareeta_min_malefics</c>.
+        /// Number of natural malefics in the 3rd place needed for vipareeta argala. Default 3 (BPHS: three or more).
+        /// Wire name <c>vipareeta_min_malefics</c>.
         /// </summary>
         public int? VipareetaMinMalefics { get; set; }
 

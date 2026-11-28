@@ -76,21 +76,28 @@ namespace LifeAstroApi.Params
         public LifeAstroDate EndDate { get; }
 
         /// <summary>
-        /// Event the windows are scored for: general (default), vivah, graha_pravesh, naamkaran, vyapar, yatra, vahan
-        /// or bhoomi_pujan.
+        /// Event the windows are scored for: vivah, graha_pravesh, naamkaran, vyapar, yatra, vahan, bhoomi_pujan or
+        /// general (the default). Each purpose uses the scorer of its own /v1/muhurta validator; general uses a general
+        /// auspiciousness scorer.
         /// </summary>
         public string? Purpose { get; set; }
 
-        /// <summary>How many windows come back (1-20). Defaults to 5. Wire name <c>top_n</c>.</summary>
+        /// <summary>The <c>top_n</c> value. Wire name <c>top_n</c>.</summary>
         public int? TopN { get; set; }
 
-        /// <summary>Optional birth date for Chandra Bala and Tara Bala scoring. Wire name <c>birth_date</c>.</summary>
+        /// <summary>
+        /// Optional birth date (YYYY-MM-DD), used only with purpose=naamkaran for the day counted from birth. Wire name
+        /// <c>birth_date</c>.
+        /// </summary>
         public LifeAstroDate? BirthDate { get; set; }
 
         /// <summary>Ayanamsa (sidereal offset) to use. Defaults to lahiri.</summary>
         public Ayanamsa? Ayanamsa { get; set; }
 
-        /// <summary>Direction of travel (N, NE, E, SE, S, SW, W, NW), used only with purpose yatra. Optional.</summary>
+        /// <summary>
+        /// Direction of travel, used only with purpose=yatra (Disha Shool). Optional; full names such as north or
+        /// south-east are also accepted.
+        /// </summary>
         public string? Direction { get; set; }
 
         /// <summary>Response language. Sent as <c>lang</c> and <c>locale</c>.</summary>

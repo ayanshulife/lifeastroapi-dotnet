@@ -85,11 +85,18 @@ namespace LifeAstroApi.Params
         /// </summary>
         public int? Depth { get; set; }
 
-        /// <summary>How Saturn's nakshatras are counted: 28 (default, with Abhijit) or 27.</summary>
+        /// <summary>
+        /// How the nakshatras of Saturn's group are counted. <c>28</c> (default): the Brihat Parashara Hora Shastra
+        /// count with Abhijit, where Saturn owns four nakshatras of 2.5 years each. <c>27</c>: 27 nakshatras, Saturn
+        /// owns Purva Ashadha, Uttara Ashadha and Shravana and its balance is linear over the 40° arc. The two give the
+        /// same result unless the birth Moon is between 253°20' and 293°20' sidereal.
+        /// </summary>
         public int? Scheme { get; set; }
 
         /// <summary>
-        /// Lord of the first sub-period: maha_lord (default) or next_lord. Wire name <c>antar_start</c>.
+        /// Lord of the first sub-period. <c>maha_lord</c> (default): the sub-periods start with the lord of the parent
+        /// period (BPHS ch. 51 v. 2). <c>next_lord</c>: they start with the lord after it and end with the parent lord.
+        /// Wire name <c>antar_start</c>.
         /// </summary>
         public string? AntarStart { get; set; }
 

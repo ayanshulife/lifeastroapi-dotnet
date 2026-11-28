@@ -11,7 +11,10 @@ namespace LifeAstroApi.Params
     /// <see cref="LifeAstroApi.Resources.WesternResource.FirdariaAsync(LifeAstroApi.Params.WesternFirdariaParams, LifeAstroApi.RequestOptions, System.Threading.CancellationToken)"/>.
     /// </summary>
     /// <remarks>
-    /// <para>Firdaria planetary periods (Persian time-lord cycle).</para>
+    /// <para>
+    /// Firdaria planetary periods (Persian time-lord cycle). Day births start with the Sun, night births with the Moon:
+    /// pass diurnal=false for a night birth.
+    /// </para>
     /// <code>
     /// var p = new WesternFirdariaParams("1990-01-15");
     /// JsonElement result = await client.Western.FirdariaAsync(p);
@@ -37,6 +40,12 @@ namespace LifeAstroApi.Params
         /// <summary>The <c>ref_date</c> value. Wire name <c>ref_date</c>.</summary>
         public LifeAstroDate? RefDate { get; set; }
 
+        /// <summary>The <c>diurnal</c> value.</summary>
+        public bool? Diurnal { get; set; }
+
+        /// <summary>The <c>include_all_majors</c> value. Wire name <c>include_all_majors</c>.</summary>
+        public bool? IncludeAllMajors { get; set; }
+
         /// <inheritdoc/>
         public override string ToPath() => "/v1/western/firdaria";
 
@@ -44,6 +53,8 @@ namespace LifeAstroApi.Params
         {
             query.Put("birth_date", BirthDate);
             query.Put("ref_date", RefDate);
+            query.Put("diurnal", Diurnal);
+            query.Put("include_all_majors", IncludeAllMajors);
         }
     }
 }

@@ -122,7 +122,10 @@ namespace LifeAstroApi.Resources
         /// </summary>
         public WesternZodiacalReleasingResource ZodiacalReleasing { get; }
 
-        /// <summary>Firdaria planetary periods (Persian time-lord cycle).</summary>
+        /// <summary>
+        /// Firdaria planetary periods (Persian time-lord cycle). Day births start with the Sun, night births with the
+        /// Moon: pass diurnal=false for a night birth.
+        /// </summary>
         /// <remarks>
         /// Cost: 20 credits per call. <c>GET /v1/western/firdaria</c>. Node.js SDK: <c>western.firdaria</c>.
         /// </remarks>
@@ -140,7 +143,10 @@ namespace LifeAstroApi.Resources
         public Task<JsonElement> FirdariaAsync(WesternFirdariaParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
             _client.SendAsync<JsonElement>(Wire.NotNull(parameters, nameof(parameters)), options, cancellationToken);
 
-        /// <summary>Firdaria planetary periods (Persian time-lord cycle). Mapped to your own type.</summary>
+        /// <summary>
+        /// Firdaria planetary periods (Persian time-lord cycle). Day births start with the Sun, night births with the
+        /// Moon: pass diurnal=false for a night birth. Mapped to your own type.
+        /// </summary>
         /// <remarks>
         /// Cost: 20 credits per call. <c>GET /v1/western/firdaria</c>. Node.js SDK: <c>western.firdaria</c>.
         /// </remarks>

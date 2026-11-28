@@ -43,6 +43,9 @@ namespace LifeAstroApi.Params
         /// <summary>The <c>ref_date</c> value. Wire name <c>ref_date</c>.</summary>
         public LifeAstroDate? RefDate { get; set; }
 
+        /// <summary>The <c>include_all_l1</c> value. Wire name <c>include_all_l1</c>.</summary>
+        public bool? IncludeAllL1 { get; set; }
+
         /// <inheritdoc/>
         public override string ToPath() => "/v1/western/zodiacal-releasing/fortune";
 
@@ -51,6 +54,7 @@ namespace LifeAstroApi.Params
             query.Put("birth_date", BirthDate);
             query.Put("lot_sign", LotSign);
             query.Put("ref_date", RefDate);
+            query.Put("include_all_l1", IncludeAllL1);
         }
     }
 }

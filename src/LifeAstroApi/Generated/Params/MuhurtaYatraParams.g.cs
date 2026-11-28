@@ -71,8 +71,9 @@ namespace LifeAstroApi.Params
         public Ayanamsa? Ayanamsa { get; set; }
 
         /// <summary>
-        /// Direction of travel: N, NE, E, SE, S, SW, W or NW (full names such as north or south-east are also
-        /// accepted). Optional; without it there is no direction check.
+        /// Direction of travel (compass point; full names such as north or south-east are also accepted). Optional:
+        /// when it is sent, the weekday's Disha Shool is checked and a DishaShool factor is added; without it there is
+        /// no direction check.
         /// </summary>
         public string? Direction { get; set; }
 

@@ -81,14 +81,20 @@ namespace LifeAstroApi.Params
         public HouseSystem? HouseSystem { get; set; }
 
         /// <summary>
-        /// When the pada falls in the bhava or the 7th from it: parashari (default, take the 10th from it) or none.
+        /// What happens when the counted pada falls in the bhava itself or in the 7th from it. <c>parashari</c>
+        /// (default): the 10th from the counted sign is taken (BPHS ch. 29 v. 4-5). <c>none</c>: the counted sign
+        /// always stands (Jaimini Sutras 1.1.29-31 as translated by B. Suryanarain Rao).
         /// </summary>
         public string? Exception { get; set; }
 
-        /// <summary>Lord taken for Scorpio: mars (default) or ketu. Wire name <c>scorpio_lord</c>.</summary>
+        /// <summary>
+        /// Lord taken for Scorpio: <c>mars</c> (default) or <c>ketu</c>. Wire name <c>scorpio_lord</c>.
+        /// </summary>
         public string? ScorpioLord { get; set; }
 
-        /// <summary>Lord taken for Aquarius: saturn (default) or rahu. Wire name <c>aquarius_lord</c>.</summary>
+        /// <summary>
+        /// Lord taken for Aquarius: <c>saturn</c> (default) or <c>rahu</c>. Wire name <c>aquarius_lord</c>.
+        /// </summary>
         public string? AquariusLord { get; set; }
 
         /// <summary>Response language. Sent as <c>lang</c> and <c>locale</c>.</summary>
