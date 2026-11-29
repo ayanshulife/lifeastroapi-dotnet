@@ -8,6 +8,32 @@ namespace LifeAstroApi.Pdf.Templates
 {
     internal static class NorthIndianChart
     {
+        internal static Js chartSymbols(Js p)
+        {
+            Js s = Js.S("");
+            if (p.Get("retro"))
+            {
+                s = Js.Add(s, Js.S("*"));
+            }
+            if (p.Get("combust"))
+            {
+                s = Js.Add(s, Js.S("^"));
+            }
+            if (p.Get("vargottama"))
+            {
+                s = Js.Add(s, Js.S("□"));
+            }
+            if (Js.StrictEquals(p.Get("dignity"), Js.S("exalted")))
+            {
+                s = Js.Add(s, Js.S("↑"));
+            }
+            else if (Js.StrictEquals(p.Get("dignity"), Js.S("debilitated")))
+            {
+                s = Js.Add(s, Js.S("↓"));
+            }
+            return s;
+        }
+
         internal static readonly Js HOUSE_XY = Js.Obj(
             Js.Prop("1", Js.Arr(Js.N(50d), Js.N(25d))),
             Js.Prop("2", Js.Arr(Js.N(25d), Js.N(8d))),
@@ -153,7 +179,9 @@ namespace LifeAstroApi.Pdf.Templates
                     Js text = row.Map(Js.Fn(args2_ =>
                     {
                         Js p2 = Js.Arg(args2_, 0);
-                        return Js.Cat("<tspan fill=\"", (p2.Get("color").NonNullish ?? Js.S("#1a2a6c")).Str(), "\">", Shared.esc(p2.Get("label")).Str(), "</tspan>");
+                        Js sym = NorthIndianChart.chartSymbols(p2);
+                        Js symSvg = (sym ? Js.Cat("<tspan font-size=\"125%\">", Shared.esc(sym).Str(), "</tspan>") : Js.S(""));
+                        return Js.Cat("<tspan fill=\"", (p2.Get("color").NonNullish ?? Js.S("#1a2a6c")).Str(), "\">", Shared.esc(p2.Get("label")).Str(), symSvg.Str(), "</tspan>");
                     })).Join(Js.S("<tspan> </tspan>"));
                     planetsSvg = Js.Add(planetsSvg, Js.Cat("<text x=\"", NorthIndianChart.svgNumber(Js.Add(cx2, Js.Multiply(inward, dx))).Str(), "\" y=\"", NorthIndianChart.svgNumber(Js.Add(cy2, dy)).Str(), "\" font-size=\"", layout.Get("size").Str(), "\" font-weight=\"bold\" text-anchor=\"middle\" dominant-baseline=\"middle\">", text.Str(), "</text>"));
                     return Js.Undefined;

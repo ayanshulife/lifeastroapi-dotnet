@@ -11,7 +11,10 @@ namespace LifeAstroApi.Params
     /// <see cref="LifeAstroApi.Resources.ChartResource.DivisionalAsync(LifeAstroApi.Params.ChartDivisionalParams, LifeAstroApi.RequestOptions, System.Threading.CancellationToken)"/>.
     /// </summary>
     /// <remarks>
-    /// <para>Any divisional (varga) chart, e.g. D1, D9, D10, D60.</para>
+    /// <para>
+    /// Any divisional (varga) chart, e.g. D1, D9, D10, D60, with each planet's dignity. reference counts the houses
+    /// from lagna (default), moon, sun or karakamsha (D1: Karakamsha chakra, D9: Swamsha chakra).
+    /// </para>
     /// <code>
     /// var p = new ChartDivisionalParams("D9", new BirthInput("1990-01-15", "10:30", "Asia/Kolkata", 19.076, 72.8777));
     /// JsonElement result = await client.Chart.DivisionalAsync(p);
@@ -85,6 +88,12 @@ namespace LifeAstroApi.Params
         /// <summary>House system, sent as <c>house_system</c>. Wire name <c>house_system</c>.</summary>
         public HouseSystem? HouseSystem { get; set; }
 
+        /// <summary>
+        /// Sign counted as house 1: lagna (default), moon (Chandra lagna), sun (Surya lagna) or karakamsha (the
+        /// Atmakaraka's navamsa sign; D1 gives the Karakamsha chakra, D9 the Swamsha chakra). Defaults to lagna.
+        /// </summary>
+        public string? Reference { get; set; }
+
         /// <summary>Response language. Sent as <c>lang</c> and <c>locale</c>.</summary>
         public Lang? Lang { get; set; }
 
@@ -100,6 +109,7 @@ namespace LifeAstroApi.Params
             query.Put("tz", Tz);
             query.Put("ayanamsa", Ayanamsa);
             query.Put("house_system", HouseSystem);
+            query.Put("reference", Reference);
             query.Put("lang", Lang);
             query.Put("locale", Lang);
         }

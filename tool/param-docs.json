@@ -178,6 +178,7 @@
   "lon": "Birth place longitude in decimal degrees.",
   "time": "Birth time (HH:MM, 24-hour, local). Defaults to 12:00.",
   "ayanamsa": "Ayanamsa (sidereal offset) to use. Defaults to lahiri.",
+  "reference": "Sign counted as house 1: lagna (default), moon (Chandra lagna), sun (Surya lagna) or karakamsha (the Atmakaraka's navamsa sign; D1 gives the Karakamsha chakra, D9 the Swamsha chakra). Defaults to lagna.",
   "lang": "Language of names, labels and readings in the response: `en` (default), `hi`, `mr`, `gu`, `bn`, `te`, `ta`, `kn`, `ml`, `pa`. `locale` is accepted as an alias."
  },
  "/v1/chart/doshas": {

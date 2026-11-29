@@ -11,7 +11,10 @@ namespace LifeAstroApi.Params
     /// <see cref="LifeAstroApi.Resources.ChartResource.AspectsAsync(LifeAstroApi.Params.ChartAspectsParams, LifeAstroApi.RequestOptions, System.Threading.CancellationToken)"/>.
     /// </summary>
     /// <remarks>
-    /// <para>Vedic graha drishti (planetary aspects) table.</para>
+    /// <para>
+    /// Vedic graha drishti: the houses each planet aspects, and planet_aspects with the angle and strength (virupas) of
+    /// every graha's aspect on every other planet.
+    /// </para>
     /// <code>
     /// var p = new ChartAspectsParams(new BirthInput("1990-01-15", "10:30", "Asia/Kolkata", 19.076, 72.8777));
     /// JsonElement result = await client.Chart.AspectsAsync(p);

@@ -1965,6 +1965,11 @@
    "optionalParams": false,
    "extras": [
     {
+     "wire": "reference",
+     "field": "reference",
+     "required": false
+    },
+    {
      "wire": "lang",
      "field": "lang",
      "required": false
@@ -2047,6 +2052,16 @@
      "kind": "scalar",
      "wires": [
       "house_system"
+     ]
+    },
+    {
+     "name": "reference",
+     "property": "Reference",
+     "type": "string?",
+     "required": false,
+     "kind": "scalar",
+     "wires": [
+      "reference"
      ]
     },
     {
@@ -3072,6 +3087,11 @@
    "optionalParams": false,
    "extras": [
     {
+     "wire": "reference",
+     "field": "reference",
+     "required": false
+    },
+    {
      "wire": "lang",
      "field": "lang",
      "required": false
@@ -3146,6 +3166,16 @@
      "kind": "scalar",
      "wires": [
       "house_system"
+     ]
+    },
+    {
+     "name": "reference",
+     "property": "Reference",
+     "type": "string?",
+     "required": false,
+     "kind": "scalar",
+     "wires": [
+      "reference"
      ]
     },
     {

@@ -263,7 +263,10 @@ namespace LifeAstroApi.Resources
         public Task<T?> AshtakvargaPlanetAsync<T>(ChartAshtakvargaPlanetParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
             _client.SendAsync<T>(Wire.NotNull(parameters, nameof(parameters)), options, cancellationToken);
 
-        /// <summary>Vedic graha drishti (planetary aspects) table.</summary>
+        /// <summary>
+        /// Vedic graha drishti: the houses each planet aspects, and planet_aspects with the angle and strength
+        /// (virupas) of every graha's aspect on every other planet.
+        /// </summary>
         /// <remarks>
         /// Cost: 10 credits per call. <c>GET /v1/chart/aspects</c>. Node.js SDK: <c>chart.aspects</c>.
         /// </remarks>
@@ -281,7 +284,10 @@ namespace LifeAstroApi.Resources
         public Task<JsonElement> AspectsAsync(ChartAspectsParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
             _client.SendAsync<JsonElement>(Wire.NotNull(parameters, nameof(parameters)), options, cancellationToken);
 
-        /// <summary>Vedic graha drishti (planetary aspects) table. Mapped to your own type.</summary>
+        /// <summary>
+        /// Vedic graha drishti: the houses each planet aspects, and planet_aspects with the angle and strength
+        /// (virupas) of every graha's aspect on every other planet. Mapped to your own type.
+        /// </summary>
         /// <remarks>
         /// Cost: 10 credits per call. <c>GET /v1/chart/aspects</c>. Node.js SDK: <c>chart.aspects</c>.
         /// </remarks>
@@ -530,7 +536,10 @@ namespace LifeAstroApi.Resources
         public Task<T?> DignityAsync<T>(ChartDignityParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
             _client.SendAsync<T>(Wire.NotNull(parameters, nameof(parameters)), options, cancellationToken);
 
-        /// <summary>Any divisional (varga) chart, e.g. D1, D9, D10, D60.</summary>
+        /// <summary>
+        /// Any divisional (varga) chart, e.g. D1, D9, D10, D60, with each planet's dignity. reference counts the houses
+        /// from lagna (default), moon, sun or karakamsha (D1: Karakamsha chakra, D9: Swamsha chakra).
+        /// </summary>
         /// <remarks>
         /// Cost: 20 credits per call. <c>GET /v1/chart/divisional/{varga}</c>. Node.js SDK: <c>chart.divisional</c>.
         /// </remarks>
@@ -548,7 +557,11 @@ namespace LifeAstroApi.Resources
         public Task<JsonElement> DivisionalAsync(ChartDivisionalParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
             _client.SendAsync<JsonElement>(Wire.NotNull(parameters, nameof(parameters)), options, cancellationToken);
 
-        /// <summary>Any divisional (varga) chart, e.g. D1, D9, D10, D60. Mapped to your own type.</summary>
+        /// <summary>
+        /// Any divisional (varga) chart, e.g. D1, D9, D10, D60, with each planet's dignity. reference counts the houses
+        /// from lagna (default), moon, sun or karakamsha (D1: Karakamsha chakra, D9: Swamsha chakra). Mapped to your
+        /// own type.
+        /// </summary>
         /// <remarks>
         /// Cost: 20 credits per call. <c>GET /v1/chart/divisional/{varga}</c>. Node.js SDK: <c>chart.divisional</c>.
         /// </remarks>
@@ -999,7 +1012,10 @@ namespace LifeAstroApi.Resources
         public Task<T?> NakshatraAsync<T>(ChartNakshatraParams parameters, RequestOptions? options = null, CancellationToken cancellationToken = default) =>
             _client.SendAsync<T>(Wire.NotNull(parameters, nameof(parameters)), options, cancellationToken);
 
-        /// <summary>Navamsa (D9) divisional chart — convenience alias for divisional('D9').</summary>
+        /// <summary>
+        /// Navamsa (D9) divisional chart — convenience alias for divisional('D9'). reference=karakamsha gives the
+        /// Swamsha chakra.
+        /// </summary>
         /// <remarks>
         /// Cost: 20 credits per call. <c>GET /v1/chart/divisional/D9</c>. Node.js SDK: <c>chart.navamsa</c>.
         /// </remarks>
@@ -1018,7 +1034,8 @@ namespace LifeAstroApi.Resources
             _client.SendAsync<JsonElement>(Wire.NotNull(parameters, nameof(parameters)), options, cancellationToken);
 
         /// <summary>
-        /// Navamsa (D9) divisional chart — convenience alias for divisional('D9'). Mapped to your own type.
+        /// Navamsa (D9) divisional chart — convenience alias for divisional('D9'). reference=karakamsha gives the
+        /// Swamsha chakra. Mapped to your own type.
         /// </summary>
         /// <remarks>
         /// Cost: 20 credits per call. <c>GET /v1/chart/divisional/D9</c>. Node.js SDK: <c>chart.navamsa</c>.

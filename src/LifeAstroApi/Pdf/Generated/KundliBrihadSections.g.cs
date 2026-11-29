@@ -137,6 +137,9 @@ namespace LifeAstroApi.Pdf.Templates
                     Js.Prop("label", lbl),
                     Js.Prop("house", r.Get("house")),
                     Js.Prop("retro", r.Get("retro")),
+                    Js.Prop("combust", r.Get("combust")),
+                    Js.Prop("vargottama", r.Get("vargottama")),
+                    Js.Prop("dignity", r.Get("dignity")),
                     Js.Prop("color", Locales.own(NorthIndianChart.PLANET_COLORS, key))));
             }
             return out_;
@@ -795,6 +798,15 @@ namespace LifeAstroApi.Pdf.Templates
                 Js.Prop("rajyoga", KundliBrihadSections.renderRajyoga(label, d.Get("rajyoga_power"))),
                 Js.Prop("varshaphal", KundliBrihadSections.renderVarshaphal(label, d.Get("varshaphal"), locale)),
                 Js.Prop("mudda", KundliBrihadSections.renderMuddaTimeline(label, d.Get("mudda_timeline"), locale)));
+        }
+
+        internal static Js chartLegend(Js text)
+        {
+            if ((!text))
+            {
+                return Js.S("");
+            }
+            return Js.Cat("<div class=\"chart-legend\" style=\"text-align:center;font-size:8.5pt;color:#5a5a5a;margin:1mm 0 2mm;\">", Shared.esc(text).Str(), "</div>");
         }
     }
 }

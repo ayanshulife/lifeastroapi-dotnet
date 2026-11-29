@@ -6,7 +6,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
   </PropertyGroup>
 
-  <!-- In your own project: <PackageReference Include="LifeAstroApi" Version="1.2.0" /> -->
+  <!-- In your own project: <PackageReference Include="LifeAstroApi" Version="1.3.0" /> -->
   <ItemGroup>
     <ProjectReference Include="../../src/LifeAstroApi/LifeAstroApi.csproj" />
   </ItemGroup>
