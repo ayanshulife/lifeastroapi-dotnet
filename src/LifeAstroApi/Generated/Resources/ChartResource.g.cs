@@ -918,9 +918,11 @@ namespace LifeAstroApi.Resources
         /// pada, retrograde, combust, dignity, neecha bhanga, vargottama, houses ruled, shadbala, avastha and varga
         /// placements; houses with sign, lord, SAV bindus, bhava bala, occupants and aspecting planets; Jaimini chara
         /// karakas; avakhada. vargas: comma list (default D9, max 16, D1 rejected). include: shadbala, bhavabala,
-        /// ashtakvarga, aspects, avastha, karakas, avakhada, yogas or all (default all but yogas). gender narrows
-        /// Mahabhagya. Ids only, no text: planets sun..ketu, sign_index 0-based (Aries=0), house 1-based whole-sign
-        /// from the lagna, nakshatra index 0-based (Ashwini=0). Anything not computable is in skipped.
+        /// ashtakvarga, aspects, avastha, karakas, avakhada, yogas, varga_charts or all (default excludes yogas and
+        /// varga_charts). Request include=varga_charts with vargas=D9,D10 to bundle complete charts. reference selects
+        /// lagna (default), moon, sun or karakamsha for the bundled charts only. gender narrows Mahabhagya. Ids only,
+        /// no text: planets sun..ketu, sign_index 0-based (Aries=0), house 1-based whole-sign from the lagna, nakshatra
+        /// index 0-based (Ashwini=0). Anything not computable is in skipped.
         /// </summary>
         /// <remarks>
         /// Cost: 50 credits per call. <c>GET /v1/chart/kundli-facts</c>. Node.js SDK: <c>chart.kundliFacts</c>.
@@ -944,10 +946,11 @@ namespace LifeAstroApi.Resources
         /// pada, retrograde, combust, dignity, neecha bhanga, vargottama, houses ruled, shadbala, avastha and varga
         /// placements; houses with sign, lord, SAV bindus, bhava bala, occupants and aspecting planets; Jaimini chara
         /// karakas; avakhada. vargas: comma list (default D9, max 16, D1 rejected). include: shadbala, bhavabala,
-        /// ashtakvarga, aspects, avastha, karakas, avakhada, yogas or all (default all but yogas). gender narrows
-        /// Mahabhagya. Ids only, no text: planets sun..ketu, sign_index 0-based (Aries=0), house 1-based whole-sign
-        /// from the lagna, nakshatra index 0-based (Ashwini=0). Anything not computable is in skipped. Mapped to your
-        /// own type.
+        /// ashtakvarga, aspects, avastha, karakas, avakhada, yogas, varga_charts or all (default excludes yogas and
+        /// varga_charts). Request include=varga_charts with vargas=D9,D10 to bundle complete charts. reference selects
+        /// lagna (default), moon, sun or karakamsha for the bundled charts only. gender narrows Mahabhagya. Ids only,
+        /// no text: planets sun..ketu, sign_index 0-based (Aries=0), house 1-based whole-sign from the lagna, nakshatra
+        /// index 0-based (Ashwini=0). Anything not computable is in skipped. Mapped to your own type.
         /// </summary>
         /// <remarks>
         /// Cost: 50 credits per call. <c>GET /v1/chart/kundli-facts</c>. Node.js SDK: <c>chart.kundliFacts</c>.

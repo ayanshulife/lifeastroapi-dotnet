@@ -282,8 +282,8 @@ namespace LifeAstroApi.Tests
         {
             var cases = new (string Path, Func<LifeAstroClient, Task> Call, Dictionary<string, string> Extra)[]
             {
-                ("/v1/chart/kundli-facts", c => c.Chart.KundliFactsAsync(new ChartKundliFactsParams(Arjun) { Vargas = "D9,D10", Include = "all", Gender = "male" }),
-                    new Dictionary<string, string> { ["vargas"] = "D9,D10", ["include"] = "all", ["gender"] = "male" }),
+                ("/v1/chart/kundli-facts", c => c.Chart.KundliFactsAsync(new ChartKundliFactsParams(Arjun) { Vargas = "D9,D10", Include = "varga_charts", Gender = "male", Reference = "moon" }),
+                    new Dictionary<string, string> { ["vargas"] = "D9,D10", ["include"] = "varga_charts", ["gender"] = "male", ["reference"] = "moon" }),
                 ("/v1/chart/yogas", c => c.Chart.YogasAsync(new ChartYogasParams(Arjun) { All = true }), new Dictionary<string, string> { ["all"] = "true" }),
                 ("/v1/chart/doshas", c => c.Chart.DoshasAsync(new ChartDoshasParams(Arjun) { Gender = "female" }), new Dictionary<string, string> { ["gender"] = "female" }),
                 ("/v1/chart/sensitivity", c => c.Chart.SensitivityAsync(new ChartSensitivityParams(Arjun) { Window = 60, Vargas = "D9", TopocentricMoon = true }),

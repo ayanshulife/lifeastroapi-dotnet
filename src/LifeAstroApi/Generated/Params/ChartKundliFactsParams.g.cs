@@ -16,9 +16,11 @@ namespace LifeAstroApi.Params
     /// retrograde, combust, dignity, neecha bhanga, vargottama, houses ruled, shadbala, avastha and varga placements;
     /// houses with sign, lord, SAV bindus, bhava bala, occupants and aspecting planets; Jaimini chara karakas;
     /// avakhada. vargas: comma list (default D9, max 16, D1 rejected). include: shadbala, bhavabala, ashtakvarga,
-    /// aspects, avastha, karakas, avakhada, yogas or all (default all but yogas). gender narrows Mahabhagya. Ids only,
-    /// no text: planets sun..ketu, sign_index 0-based (Aries=0), house 1-based whole-sign from the lagna, nakshatra
-    /// index 0-based (Ashwini=0). Anything not computable is in skipped.
+    /// aspects, avastha, karakas, avakhada, yogas, varga_charts or all (default excludes yogas and varga_charts).
+    /// Request include=varga_charts with vargas=D9,D10 to bundle complete charts. reference selects lagna (default),
+    /// moon, sun or karakamsha for the bundled charts only. gender narrows Mahabhagya. Ids only, no text: planets
+    /// sun..ketu, sign_index 0-based (Aries=0), house 1-based whole-sign from the lagna, nakshatra index 0-based
+    /// (Ashwini=0). Anything not computable is in skipped.
     /// </para>
     /// <code>
     /// var p = new ChartKundliFactsParams(new BirthInput("1990-01-15", "10:30", "Asia/Kolkata", 19.076, 72.8777));
@@ -90,8 +92,8 @@ namespace LifeAstroApi.Params
         public string? Vargas { get; set; }
 
         /// <summary>
-        /// Comma list of optional sections: shadbala, bhavabala, ashtakvarga, aspects, avastha, karakas, avakhada,
-        /// yogas, or all. Default: every section except yogas.
+        /// Comma-separated optional sections. Explicitly add varga_charts for complete varga charts; it is omitted by
+        /// default and by all alone.
         /// </summary>
         public string? Include { get; set; }
 
@@ -99,6 +101,9 @@ namespace LifeAstroApi.Params
         /// Optional. Narrows Mahabhagya (male day birth / female night birth) exactly like /v1/vedic/narrative/yogas.
         /// </summary>
         public string? Gender { get; set; }
+
+        /// <summary>House reference for include=varga_charts: lagna (default), moon, sun, or karakamsha.</summary>
+        public string? Reference { get; set; }
 
         /// <summary>Response language. Sent as <c>lang</c> and <c>locale</c>.</summary>
         public Lang? Lang { get; set; }
@@ -118,6 +123,7 @@ namespace LifeAstroApi.Params
             query.Put("vargas", Vargas);
             query.Put("include", Include);
             query.Put("gender", Gender);
+            query.Put("reference", Reference);
             query.Put("lang", Lang);
             query.Put("locale", Lang);
         }

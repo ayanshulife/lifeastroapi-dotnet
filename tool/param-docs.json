@@ -251,9 +251,10 @@
   "time": "Birth time (HH:MM, 24-hour, local). Defaults to 12:00.",
   "ayanamsa": "Ayanamsa (sidereal offset) to use. Defaults to lahiri.",
   "vargas": "Comma list of divisional charts (D2..D60, or names such as navamsa). Default D9. D1 is rejected (planets already carry it); at most 16.",
-  "include": "Comma list of optional sections: shadbala, bhavabala, ashtakvarga, aspects, avastha, karakas, avakhada, yogas, or all. Default: every section except yogas.",
+  "include": "Comma-separated optional sections. Explicitly add varga_charts for complete varga charts; it is omitted by default and by all alone.",
   "gender": "Optional. Narrows Mahabhagya (male day birth / female night birth) exactly like /v1/vedic/narrative/yogas.",
-  "lang": "Language of names, labels and readings in the response: `en` (default), `hi`, `mr`, `gu`, `bn`, `te`, `ta`, `kn`, `ml`, `pa`. `locale` is accepted as an alias."
+  "lang": "Language of names, labels and readings in the response: `en` (default), `hi`, `mr`, `gu`, `bn`, `te`, `ta`, `kn`, `ml`, `pa`. `locale` is accepted as an alias.",
+  "reference": "House reference for include=varga_charts: lagna (default), moon, sun, or karakamsha."
  },
  "/v1/chart/nakshatra": {
   "date": "Birth date (YYYY-MM-DD).",

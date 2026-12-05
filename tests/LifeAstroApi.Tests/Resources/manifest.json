@@ -2855,6 +2855,11 @@
      "required": false
     },
     {
+     "wire": "reference",
+     "field": "reference",
+     "required": false
+    },
+    {
      "wire": "lang",
      "field": "lang",
      "required": false
@@ -2959,6 +2964,16 @@
      "kind": "scalar",
      "wires": [
       "gender"
+     ]
+    },
+    {
+     "name": "reference",
+     "property": "Reference",
+     "type": "string?",
+     "required": false,
+     "kind": "scalar",
+     "wires": [
+      "reference"
      ]
     },
     {
